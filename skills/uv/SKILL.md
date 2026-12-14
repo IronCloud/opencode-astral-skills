@@ -56,6 +56,7 @@ uv init
 uv add requests
 uv remove requests
 uv sync
+uv sync --locked
 uv sync --locked --all-extras
 uv run <command>
 uv run python -c "print('ok')"
@@ -63,9 +64,15 @@ uv run --python 3.12 <command>
 uv run -- flask run -p 3000
 ```
 
+`uv sync` updates the lockfile if needed; add `--locked` to require an
+up-to-date lockfile instead.
+
 ### Tools
 
-Use for one-off CLI tools without permanent installation.
+Use `uv run` for tools declared in the project, such as `uv run pytest` or
+`uv run ruff check .`, so the command uses the project's locked tool versions
+and dependencies. Use `uvx` for standalone tools that can run in an isolated
+environment.
 
 ```bash
 uvx ruff check .
@@ -74,6 +81,13 @@ uvx ruff@0.8.0 check .
 ```
 
 Use `uvx` only for trusted tools and package names.
+
+### Type checking
+
+Use `uv check` to type check a uv project with ty. It syncs the project
+environment and uses the ty version in `uv.lock` when ty is a project
+dependency or in the `dev` dependency group; otherwise uv selects a compatible
+ty version. For a PEP 723 script, use `uv check --script script.py`.
 
 ### Pip interface (legacy workflows)
 

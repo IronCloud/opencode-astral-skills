@@ -6,11 +6,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUFF_VERSION = os.environ.get("RUFF_VERSION", "0.16.3")
-TY_VERSION = os.environ.get("TY_VERSION", "0.0.73")
+RUFF_VERSION = os.environ.get("RUFF_VERSION", "0.17.7")
+TY_VERSION = os.environ.get("TY_VERSION", "1.4.0")
 
 CONTRACTS = {
     "uv sync": (["uv", "sync", "--help"], ["--locked", "--all-extras", "--all-groups"]),
+    "uv check": (["uv", "check", "--help"], ["--script"]),
+    "uv format": (["uv", "format", "--help"], ["--check"]),
     "uv pip install": (
         ["uv", "pip", "install", "--help"],
         ["--requirements", "--all-extras", "--group"],
@@ -40,6 +42,9 @@ FORBIDDEN_GUIDANCE = {
     "ty check --output-format json": "ty has no generic JSON output format",
     "ty: ignore-file": "ty uses an own-line ty: ignore comment for file suppression",
     "ty server --python-version": "ty server does not accept Python targeting options",
+    "--ignore unresolved-import": "ty renamed unresolved-import to import-not-found",
+    "ty: ignore[unresolved-import]": "ty renamed unresolved-import to import-not-found",
+    "-> ty check --error-on-warning": "mypy --strict is not equivalent to --error-on-warning",
 }
 
 

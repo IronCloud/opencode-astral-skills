@@ -3,15 +3,15 @@
   "skills": {
     "ruff": {
       "path": "plugins/astral/skills/ruff/SKILL.md",
-      "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142"
+      "commit": "225270e1e9d7ddf37aaaeb9f840282acc4d2ae99"
     },
     "ty": {
       "path": "plugins/astral/skills/ty/SKILL.md",
-      "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142"
+      "commit": "855418fb9ebfada49a8345a5c3ada9db2cdc2419"
     },
     "uv": {
       "path": "plugins/astral/skills/uv/SKILL.md",
-      "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142"
+      "commit": "855418fb9ebfada49a8345a5c3ada9db2cdc2419"
     }
   }
 }

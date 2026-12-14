@@ -4,8 +4,11 @@ This project uses the Astral skill guidance from
 [`astral-sh/claude-code-plugins`](https://github.com/astral-sh/claude-code-plugins)
 as source material for its native OpenCode skills.
 
-Reviewed upstream commit:
-`f3ce88a7ba830f53afd6d944c1d0278ed318e142`.
+Reviewed upstream commits (per source path, recorded in `upstream.json`):
+
+- `ruff`: `225270e1e9d7ddf37aaaeb9f840282acc4d2ae99`
+- `ty`: `855418fb9ebfada49a8345a5c3ada9db2cdc2419`
+- `uv`: `855418fb9ebfada49a8345a5c3ada9db2cdc2419`
 
 Only these upstream files are source inputs:
 

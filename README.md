@@ -30,19 +30,19 @@ replacing other fields:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": {
-    "paths": ["~/.local/share/opencode-astral-skills/skills"]
-  }
+  "skills": ["~/.local/share/opencode-astral-skills/skills"]
 }
 ```
 
-Restart OpenCode after changing configuration, then verify discovery:
+Run `opencode reload` to apply the change, then verify discovery from the
+project directory (run it twice if the first list is incomplete):
 
 ```bash
-opencode debug skill
+opencode api skill.list --param "location[directory]=$PWD"
 ```
 
-Confirm `uv`, `ruff`, and `ty` each resolve to the cloned repository. See
+Confirm `uv`, `ruff`, and `ty` each have a `path` in the cloned repository. On
+OpenCode 1.x, use `opencode debug skill` instead. See
 [`docs/INSTALL.md`](docs/INSTALL.md) for project-local copies, temporary use,
 updates, removal, collision handling, and agent-safe installation.
 
@@ -62,8 +62,9 @@ guidance on demand. You can also request them explicitly:
 Use the uv, ruff, and ty skills to set up this Python project with Astral best practices.
 ```
 
-Skill access can be controlled through OpenCode's `permission.skill` rules. A
-denied skill is hidden from the agent even when its file is installed.
+Skill access can be controlled through OpenCode's `permissions` rules with
+`"action": "skill"`. A denied skill is hidden from the agent even when its file
+is installed.
 
 ## Development
 
