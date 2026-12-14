@@ -64,6 +64,11 @@ ruff format --check .
 ruff format --diff .
 ```
 
+`uv format` runs the Ruff formatter; use `uv format --check -- path/to/file.py`
+to check one file. By default it selects a Ruff version independently of the
+project's lockfile, so when the project pins Ruff, use `uv run ruff format` to
+match its formatter version.
+
 ### Common workflow
 
 ```bash
@@ -77,8 +82,7 @@ Ruff is typically configured in `pyproject.toml`.
 
 ```toml
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP"]
-ignore = ["E501"]
+extend-select = ["I", "UP"]  # Add import sorting and pyupgrade to the defaults
 
 [tool.ruff.lint.isort]
 known-first-party = ["myproject"]
@@ -119,6 +123,11 @@ ruff format path/to/file.py
 
 ## Safety notes
 
+- Ruff's full diagnostic output can show a suggested change even when `--fix`
+  would leave the code alone. Safe fixes apply with `--fix`; unsafe fixes may
+  change behavior and also require `--unsafe-fixes`; suggestions marked for
+  manual review, such as removing commented-out code for `ERA001`, need a
+  manual edit.
 - `--unsafe-fixes` can change behavior; preview with `--diff` before applying them.
 - Keep changes minimal and aligned with repository conventions.
 

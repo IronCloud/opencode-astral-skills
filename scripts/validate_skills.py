@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["PyYAML==6.0.2"]
+# dependencies = ["PyYAML==6.0.4"]
 # ///
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-import yaml  # ty: ignore[unresolved-import]
+import yaml  # ty: ignore[import-not-found]
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"

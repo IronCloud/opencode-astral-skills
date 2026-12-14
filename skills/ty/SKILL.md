@@ -26,6 +26,7 @@ Prefer ty when you see:
 
 - `uv run ty ...` when ty is a project dependency.
 - `uvx ty ...` for one-off checks when ty is not pinned.
+- `ty ...` only when globally installed and project conventions allow it.
 
 ## Commands
 
@@ -39,12 +40,17 @@ ty check --watch
 ty check --output-format concise
 ```
 
+In a uv project, `uv check` runs ty with the project's environment; use
+`ty check path/to/file.py` to select an individual project file. For a script
+with inline dependencies, use `uv check --script script.py`.
+
 ### Rule controls
 
 ```bash
 ty check --error possibly-unresolved-reference
 ty check --warn division-by-zero
-ty check --ignore unresolved-import
+ty check --ignore import-not-found
+ty explain rule import-not-found
 ```
 
 ### Python targeting
@@ -96,7 +102,6 @@ possibly-unresolved-reference = "warn"
 
 ```bash
 mypy .               -> ty check
-mypy --strict .      -> ty check --error-on-warning
 mypy path/to/file.py -> ty check path/to/file.py
 ```
 
@@ -116,14 +121,14 @@ pyright path/to/file.py -> ty check path/to/file.py
 - Prefer `ty` comments for ty-specific suppressions.
 
 ```python
-x = undefined_var  # ty: ignore[possibly-unresolved-reference]
+x = undefined_var  # ty: ignore[unresolved-reference]
 ```
 
 For a file-level suppression, place the rule-specific comment before any Python
 code:
 
 ```python
-# ty: ignore[unresolved-import]
+# ty: ignore[import-not-found]
 
 from optional_dependency import feature
 ```
